@@ -15,7 +15,7 @@ the application or its test suite:
   ```bash
   sudo apt-get update
   sudo apt-get install -y \
-    libwebkit2gtk-4.1-dev \
+    libwebkit2gtk-4.0-dev \
     libgtk-3-dev \
     libayatana-appindicator3-dev \
     librsvg2-dev \
@@ -29,17 +29,7 @@ the application or its test suite:
   toolchains. Install the `aarch64-apple-darwin` Rust target via `rustup target add aarch64-apple-darwin` so universal bundles
   can be produced. The Tauri bundler will also use the system `codesign` binary during `npm run tauri build`.
 
-> [!NOTE]
-> Ubuntu 24.04 publishes WebKitGTK 4.1. The bundled Tauri backend links against the same version, so the development
-> dependencies above install `libwebkit2gtk-4.1-dev` and `libjavascriptcoregtk-4.1-dev`. If you are building on an older
-> distribution that only ships WebKitGTK 4.0 you can still compile the application, but cross-version builds are not
-> supported. Should your linker complain about missing `libwebkit2gtk-4.0.so` or `libjavascriptcoregtk-4.0.so`, create
-> compatibility symlinks that point to the 4.1 versions, for example:
-> ```bash
-> sudo ln -sf /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.1.so /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.0.so
-> sudo ln -sf /usr/lib/x86_64-linux-gnu/libjavascriptcoregtk-4.1.so /usr/lib/x86_64-linux-gnu/libjavascriptcoregtk-4.0.so
-> ```
-> This mirrors the workaround we apply in CI so `cargo clippy` and `cargo test` can link successfully against WebKitGTK.
+Use a distribution that supplies the WebKitGTK 4.0 development package, such as the Ubuntu 22.04 image used by CI.
 
 ## Development workflow
 
@@ -60,7 +50,7 @@ cargo doc --no-deps
 ## Continuous integration
 
 GitHub Actions validates every commit with formatting (`cargo fmt`), linting (`cargo clippy` with pedantic warnings), and the
-Rust test suite on `ubuntu-22.04`. A dedicated `macos-13` job installs the Rust and Node.js toolchains, builds the universal
+Rust test suite on `ubuntu-22.04`. A dedicated `macos-15-intel` job installs the Rust and Node.js toolchains, builds the universal
 macOS bundle via `npm run tauri build -- --target universal-apple-darwin`, and uploads the resulting `.app` artifact.
 
 ## Running the desktop application
