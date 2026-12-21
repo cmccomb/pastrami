@@ -190,7 +190,7 @@ pub fn run_rhai_script_with_sink(script: &str, sink: &OutputSink) {
     match engine.compile(script) {
         Ok(script_ast) => match engine.eval_ast::<rhai::Dynamic>(&script_ast) {
             Ok(result) => sink(result.to_string()),
-            Err(e) => sink(format!("{:?}", e)),
+            Err(e) => sink(format!("{e:?}")),
         },
         Err(e) => sink(e.to_string()),
     }
